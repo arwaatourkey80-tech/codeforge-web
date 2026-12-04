@@ -1,571 +1,191 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeForge Platform | Build, Review & Ship Together</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farm Monitor</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    body {
+      background-color: #f4f7f5;
+      color: #1f2933;
+      line-height: 1.6;
+      padding: 20px;
+    }
 
-    <style>
-        /* Subtle dot-grid background for a modern developer aesthetic */
-        .dot-grid {
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-        /* Smooth fade-in animation when switching workflow tabs */
-        .fade-step {
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      border-bottom: 2px solid #e2ece6;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      color: #1b5e20;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #52606d;
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #f9fbf9;
+      border: 1px solid #dce8e0;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      color: #3e4c59;
+      margin-bottom: 8px;
+    }
+
+    .card .value {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .control-box {
+      background: #eef5f0;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .control-box h2 {
+      font-size: 18px;
+      color: #1b5e20;
+      margin-bottom: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .btn-on {
+      background-color: #2e7d32;
+      color: #fff;
+    }
+
+    .btn-off {
+      background-color: #c62828;
+      color: #fff;
+    }
+
+    .status-text {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #7b8794;
+      border-top: 1px solid #e2ece6;
+      padding-top: 14px;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
-
-    <!-- ==================== 1. NAVIGATION BAR ==================== -->
-    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <!-- Custom Geometric Brand Logo -->
-            <a href="#" class="flex items-center gap-2.5 group">
-                <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center text-emerald-400 shadow-sm group-hover:bg-emerald-700 group-hover:text-white transition">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="16 18 22 12 16 6"></polyline>
-                        <polyline points="8 6 2 12 8 18"></polyline>
-                        <line x1="14" y1="4" x2="10" y2="20"></line>
-                    </svg>
-                </div>
-                <span class="font-extrabold text-lg tracking-tight text-slate-900">CodeForge</span>
-            </a>
-
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-                <a href="#workflow" class="hover:text-slate-900 transition">Workflow</a>
-                <a href="#connected" class="hover:text-slate-900 transition">Features</a>
-                <a href="#opensource" class="hover:text-slate-900 transition">Open Source</a>
-            </nav>
-
-            <!-- Action Button -->
-            <button onclick="openDialog('signup')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-                Sign up
-            </button>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Farm Monitor</h1>
+      <p>Soil moisture, temperature readings, and irrigation pump control</p>
     </header>
 
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section class="relative bg-white border-b border-slate-200 overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 text-center">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                AI-Powered Developer Platform
-            </span>
-
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900">
-                CodeForge Platform
-            </h1>
-
-            <p class="mt-4 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Repository hosting, intelligent code review, automated security, and seamless team collaboration in one unified workspace.
-            </p>
-
-            <!-- Dual CTA Buttons -->
-            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onclick="openDialog('signup')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base shadow-sm transition">
-                    Get started for free
-                </button>
-                <button onclick="openDialog('pricing')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-semibold text-base transition">
-                    See pricing
-                </button>
-            </div>
-        </div>
+    <section class="cards">
+      <div class="card">
+        <h3>Soil Moisture</h3>
+        <div class="value" id="moistureVal">42%</div>
+      </div>
+      <div class="card">
+        <h3>Temperature</h3>
+        <div class="value" id="tempVal">27°C</div>
+      </div>
+      <div class="card">
+        <h3>Irrigation Pump</h3>
+        <div class="value" id="pumpCardVal">OFF</div>
+      </div>
     </section>
 
-    <!-- ==================== 3. INTERACTIVE 5-STEP WORKFLOW SHOWCASE ==================== -->
-    <section id="workflow" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
-        <!-- Preview Window Card -->
-        <div class="dot-grid p-4 sm:p-8 rounded-3xl border border-slate-200 bg-slate-100/70">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
-                <!-- Window Header -->
-                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                        <span id="window-path" class="ml-2 font-mono text-xs text-slate-500">codeforge.dev/team/roadmap</span>
-                    </div>
-                    <span id="step-counter" class="font-mono text-xs text-slate-400">01 / 05</span>
-                </div>
-
-                <!-- Dynamic Step Content -->
-                <div id="step-view" class="p-5 sm:p-7 min-h-[280px] flex flex-col justify-between">
-                    <!-- Populated dynamically via JS -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Carousel Prev / Dots / Next Pill Controls -->
-        <div class="mt-6 flex flex-col items-center">
-            <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
-                <button onclick="changeStep(-1)" aria-label="Previous step" class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-100 text-slate-600 transition">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                </button>
-                <div id="step-dots" class="flex items-center gap-1.5">
-                    <!-- Dots generated via JS -->
-                </div>
-                <button onclick="changeStep(1)" aria-label="Next step" class="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-100 text-slate-600 transition">
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- 5 Stage Pill Tabs: Plan, Code, Review, Secure, Ship -->
-            <div id="step-tabs" class="mt-5 inline-flex items-center gap-1 p-1.5 rounded-full bg-white border border-slate-200 shadow-sm overflow-x-auto max-w-full no-scrollbar">
-                <!-- Tabs generated via JS -->
-            </div>
-
-            <!-- Dynamic Caption -->
-            <p id="step-caption" class="mt-4 text-center text-base sm:text-lg font-medium text-slate-700 max-w-xl"></p>
-        </div>
+    <section class="control-box">
+      <h2>Pump Control</h2>
+      <p>Test turning the pump on or off and refresh simulated sensor readings.</p>
+      <div class="btn-group">
+        <button class="btn-on" onclick="setPump(true)">Turn Pump ON</button>
+        <button class="btn-off" onclick="setPump(false)">Turn Pump OFF</button>
+        <button onclick="simulateReading()">Update Readings</button>
+      </div>
+      <p class="status-text" id="statusMsg">Status: Pump is OFF.</p>
     </section>
 
-    <!-- ==================== 4. CONNECTED ECOSYSTEM SECTION ==================== -->
-    <section id="connected" class="py-16 sm:py-20 bg-white border-y border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                    Keep the work around your code connected
-                </h2>
-                <p class="mt-3 text-slate-600 text-base">
-                    From version control to task tracking and automated deployments, every tool works together seamlessly.
-                </p>
-            </div>
-
-            <!-- 3 Clean Feature Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1: Repositories -->
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-emerald-500/50 transition">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-                            <i data-lucide="folder-git-2" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900">Repositories</h3>
-                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Keep source code, full commit history, branch rules, and AI agent instructions organized in one secure repository.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 font-mono text-xs text-slate-500 flex items-center justify-between">
-                        <span>main • 1,240 commits</span>
-                        <span class="text-emerald-600 font-semibold">Protected</span>
-                    </div>
-                </div>
-
-                <!-- Card 2: Issues & Projects -->
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-blue-500/50 transition">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
-                            <i data-lucide="kanban-square" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900">Issues & Projects</h3>
-                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Break down epics into actionable tasks, track sprint progress visually, and assign routine issues to AI helpers.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 font-mono text-xs text-slate-500 flex items-center justify-between">
-                        <span>Sprint #18 • 14/16 done</span>
-                        <span class="text-blue-600 font-semibold">On track</span>
-                    </div>
-                </div>
-
-                <!-- Card 3: Pull Requests & Actions -->
-                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 flex flex-col justify-between hover:border-purple-500/50 transition">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
-                            <i data-lucide="git-pull-request" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-slate-900">Pull Requests & Actions</h3>
-                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                            Review diffs with inline team feedback and trigger automated build, test, and deployment workflows on every push.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-slate-200/80 font-mono text-xs text-slate-500 flex items-center justify-between">
-                        <span>CI/CD Checks • 3/3 passed</span>
-                        <span class="text-purple-600 font-semibold">Ready to merge</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. OPEN SOURCE COMMUNITY SECTION ==================== -->
-    <section id="opensource" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                Build with the open source community
-            </h2>
-            <p class="mt-3 text-slate-600 text-base">
-                Explore public repositories, inspect dependencies, and star your favorite community projects.
-            </p>
-        </div>
-
-        <!-- Sample Open-Source Repository Cards with Interactive Star Buttons -->
-        <div id="repo-list" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            <!-- Populated via JS -->
-        </div>
-
-        <!-- Key Community Stats -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700">220M+</div>
-                <div class="mt-1 text-sm font-medium text-slate-600">Developers on the platform</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700">800M+</div>
-                <div class="mt-1 text-sm font-medium text-slate-600">Public repositories hosted</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-700">1.9M+</div>
-                <div class="mt-1 text-sm font-medium text-slate-600">Open source contributions yearly</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. FOOTER & ACADEMIC SUBMISSION CREDIT ==================== -->
-    <footer class="bg-white border-t border-slate-200">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-            <div class="flex items-center gap-2 font-semibold text-slate-800">
-                <span>CodeForge Platform</span>
-                <span class="text-slate-300">•</span>
-                <span class="font-normal text-slate-500">Modern Developer Ecosystem</span>
-            </div>
-
-            <!-- Neat Academic Submission Footer -->
-            <div dir="rtl" class="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-medium text-xs">
-                Prepared by: أروى أحمد عبدالعزيز دسوقى تركى | Academic ID: 2520026
-            </div>
-        </div>
+    <footer>
+      Arwa Ahmed Abdelaziz Desouky Torky — ID: 2520026 | Smart Farm Project
     </footer>
+  </div>
 
-    <!-- ==================== CLEAN MODAL FOR CTAs ==================== -->
-    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl relative fade-step">
-            <button onclick="closeDialog()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 absolute top-4 right-4 transition">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-            <div id="modal-content"></div>
-        </div>
-    </div>
+  <script>
+    function setPump(isOn) {
+      const pumpCard = document.getElementById("pumpCardVal");
+      const statusMsg = document.getElementById("statusMsg");
 
-    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
-    <script>
-        // Data for the 5-step interactive workflow
-        const workflowSteps = [
-            {
-                name: 'Plan',
-                path: 'codeforge.dev/team/planning-board',
-                caption: 'Organize priorities, track sprint tasks, and align engineering goals.',
-                render: () => `
-                    <div class="fade-step space-y-3">
-                        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-                            <span class="text-sm font-bold text-slate-800">Team — Planning & Priorities</span>
-                            <span class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Active Sprint</span>
-                        </div>
-                        <div class="space-y-2 text-xs sm:text-sm">
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                                <span class="font-medium text-slate-800">[Feature] Improve developer onboarding flow #58</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">In Progress</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                                <span class="font-medium text-slate-800">[Security] Add automated dependency scanning #67</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">Completed</span>
-                            </div>
-                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                                <span class="font-medium text-slate-800">[UI] Refactor shared component library #128</span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold">Planned</span>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                name: 'Code',
-                path: 'codeforge.dev/workspace/src/auth.ts',
-                caption: 'Write clean code yourself or collaborate with an AI coding assistant.',
-                render: () => `
-                    <div class="fade-step space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">branch: feat/oauth-login</span>
-                            <span class="text-xs font-semibold text-emerald-600">● AI Assistant Ready</span>
-                        </div>
-                        <pre class="bg-slate-900 text-slate-100 rounded-xl p-4 font-mono text-xs overflow-x-auto leading-relaxed"><code><span class="text-purple-400">export async function</span> <span class="text-sky-400">authenticateUser</span>(token: <span class="text-amber-300">string</span>) {
-  <span class="text-slate-400">// Verify session token and return user profile</span>
-  <span class="text-purple-400">const</span> session = <span class="text-purple-400">await</span> verifyJWT(token);
-  <span class="text-purple-400">return</span> { authenticated: <span class="text-emerald-400">true</span>, userId: session.sub };
-}</code></pre>
-                    </div>
-                `
-            },
-            {
-                name: 'Review',
-                path: 'codeforge.dev/pulls/1499',
-                caption: 'Discuss changes in pull requests and validate quality before merging.',
-                render: () => `
-                    <div class="fade-step space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                            <div>
-                                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Add responsive navigation & dark theme tokens #1499</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">main ← feat/responsive-nav (+412 -48 lines)</p>
-                            </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold">Open • Approved</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs text-slate-700 space-y-1">
-                            <div class="font-bold text-blue-800">Code Review Summary</div>
-                            <p>All layout breakpoints verified on mobile and desktop. Zero merge conflicts with <code class="font-mono">main</code>.</p>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                name: 'Secure',
-                path: 'codeforge.dev/security/advisories/1700',
-                caption: 'Detect vulnerabilities early and update dependencies automatically.',
-                render: () => `
-                    <div class="fade-step space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">1 Advisory Resolved</span>
-                            <span class="font-mono text-xs text-slate-400">CodeQL Scan</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                            <div class="font-bold text-slate-800">Input Validation Check — src/api/proxy.ts</div>
-                            <p class="text-slate-600">URL allowlist validation enforced on outgoing server requests to prevent SSRF vulnerabilities.</p>
-                            <div class="pt-1 text-emerald-700 font-semibold">✓ Patch verified and applied</div>
-                        </div>
-                    </div>
-                `
-            },
-            {
-                name: 'Ship',
-                path: 'codeforge.dev/actions/build-deploy.yml',
-                caption: 'Run automated tests and continuous deployments with confidence.',
-                render: () => `
-                    <div class="fade-step space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs font-semibold text-slate-700">build-and-deploy.yml</span>
-                            <span class="text-xs font-bold text-emerald-600">All checks passed (1m 42s)</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                            <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                                <div class="font-bold text-emerald-800">✓ Build</div>
-                                <div class="text-slate-500 mt-1">Bundle compiled (32s)</div>
-                            </div>
-                            <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                                <div class="font-bold text-emerald-800">✓ Test</div>
-                                <div class="text-slate-500 mt-1">64 unit tests passed (48s)</div>
-                            </div>
-                            <div class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50">
-                                <div class="font-bold text-emerald-800">✓ Publish</div>
-                                <div class="text-slate-500 mt-1">Deployed to production (22s)</div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            }
-        ];
+      if (isOn) {
+        pumpCard.textContent = "ON";
+        pumpCard.style.color = "#2e7d32";
+        statusMsg.textContent = "Status: Pump is ON.";
+      } else {
+        pumpCard.textContent = "OFF";
+        pumpCard.style.color = "#c62828";
+        statusMsg.textContent = "Status: Pump is OFF.";
+      }
+    }
 
-        // Sample open-source projects data
-        const openSourceProjects = [
-            {
-                id: 1,
-                repo: 'forge-ui / core-primitives',
-                description: 'Accessible, lightweight UI primitives for building fast web interfaces.',
-                language: 'TypeScript',
-                dotColor: 'bg-blue-500',
-                stars: 3870,
-                forks: 447,
-                starred: false
-            },
-            {
-                id: 2,
-                repo: 'open-data / ml-starter-kit',
-                description: 'Curated pipelines and clean benchmarks for modern data science workflows.',
-                language: 'Python',
-                dotColor: 'bg-emerald-500',
-                stars: 6420,
-                forks: 890,
-                starred: true
-            },
-            {
-                id: 3,
-                repo: 'public-apis / free-api-index',
-                description: 'A collective list of free public APIs for software and web development.',
-                language: 'Go',
-                dotColor: 'bg-cyan-500',
-                stars: 9150,
-                forks: 1210,
-                starred: false
-            }
-        ];
+    function simulateReading() {
+      const moisture = Math.floor(Math.random() * (65 - 30 + 1)) + 30;
+      const temp = Math.floor(Math.random() * (34 - 22 + 1)) + 22;
 
-        let activeStep = 0;
-
-        function renderWorkflow() {
-            const step = workflowSteps[activeStep];
-            document.getElementById('window-path').textContent = step.path;
-            document.getElementById('step-counter').textContent = `0${activeStep + 1} / 0${workflowSteps.length}`;
-            document.getElementById('step-view').innerHTML = step.render();
-            document.getElementById('step-caption').textContent = step.caption;
-
-            // Render progress dots
-            document.getElementById('step-dots').innerHTML = workflowSteps.map((_, idx) => `
-                <button onclick="setStep(${idx})" aria-label="Go to step ${idx + 1}" class="h-2 rounded-full transition-all ${
-                    idx === activeStep ? 'w-6 bg-slate-800' : 'w-2 bg-slate-300 hover:bg-slate-400'
-                }"></button>
-            `).join('');
-
-            // Render stage pill tabs
-            document.getElementById('step-tabs').innerHTML = workflowSteps.map((item, idx) => `
-                <button onclick="setStep(${idx})" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition shrink-0 ${
-                    idx === activeStep
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                }">
-                    ${item.name}
-                </button>
-            `).join('');
-        }
-
-        function setStep(index) {
-            activeStep = index;
-            renderWorkflow();
-        }
-
-        function changeStep(delta) {
-            activeStep = (activeStep + delta + workflowSteps.length) % workflowSteps.length;
-            renderWorkflow();
-        }
-
-        function renderOpenSource() {
-            const container = document.getElementById('repo-list');
-            container.innerHTML = openSourceProjects.map(item => `
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between hover:shadow-md transition">
-                    <div>
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="font-mono text-xs sm:text-sm font-bold text-blue-600">${item.repo}</span>
-                            <button onclick="toggleRepoStar(${item.id})" class="px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1 transition shrink-0 ${
-                                item.starred
-                                ? 'bg-amber-50 border-amber-300 text-amber-700'
-                                : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300'
-                            }">
-                                <span>${item.starred ? '★' : '☆'}</span>
-                                <span class="font-mono">${item.stars.toLocaleString()}</span>
-                            </button>
-                        </div>
-                        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">${item.description}</p>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center gap-4 text-xs text-slate-500 font-mono">
-                        <span class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full ${item.dotColor}"></span>
-                            ${item.language}
-                        </span>
-                        <span class="flex items-center gap-1">
-                            <i data-lucide="git-fork" class="w-3.5 h-3.5"></i>
-                            ${item.forks}
-                        </span>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function toggleRepoStar(id) {
-            const project = openSourceProjects.find(p => p.id === id);
-            if (!project) return;
-            project.starred = !project.starred;
-            project.stars += project.starred ? 1 : -1;
-            renderOpenSource();
-        }
-
-        function openDialog(type) {
-            const modal = document.getElementById('info-modal');
-            const content = document.getElementById('modal-content');
-
-            if (type === 'pricing') {
-                content.innerHTML = `
-                    <h3 class="text-xl font-extrabold text-slate-900">Simple, transparent pricing</h3>
-                    <p class="text-xs text-slate-500 mt-1">Start free and scale as your team grows.</p>
-                    <div class="mt-4 space-y-3 text-sm">
-                        <div class="p-4 rounded-xl border border-emerald-500 bg-emerald-50/40 flex items-center justify-between">
-                            <div>
-                                <div class="font-bold text-slate-900">Free Plan</div>
-                                <div class="text-xs text-slate-600">Unlimited public & private repositories</div>
-                            </div>
-                            <span class="font-mono font-extrabold text-lg text-emerald-700">$0/mo</span>
-                        </div>
-                        <div class="p-4 rounded-xl border border-slate-200 flex items-center justify-between">
-                            <div>
-                                <div class="font-bold text-slate-900">Team Pro</div>
-                                <div class="text-xs text-slate-600">Advanced code review & CI/CD minutes</div>
-                            </div>
-                            <span class="font-mono font-extrabold text-lg text-slate-900">$10/mo</span>
-                        </div>
-                    </div>
-                `;
-            } else {
-                content.innerHTML = `
-                    <h3 class="text-xl font-extrabold text-slate-900">Create your free account</h3>
-                    <p class="text-xs text-slate-500 mt-1">Join millions of developers building on CodeForge.</p>
-                    <form onsubmit="submitForm(event)" class="mt-4 space-y-3">
-                        <input type="text" required placeholder="Username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600">
-                        <input type="email" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600">
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
-                            Continue for free
-                        </button>
-                    </form>
-                `;
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeDialog() {
-            const modal = document.getElementById('info-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function submitForm(e) {
-            e.preventDefault();
-            closeDialog();
-        }
-
-        // Initialize on load
-        window.addEventListener('DOMContentLoaded', () => {
-            renderWorkflow();
-            renderOpenSource();
-            lucide.createIcons();
-        });
-    </script>
+      document.getElementById("moistureVal").textContent = moisture + "%";
+      document.getElementById("tempVal").textContent = temp + "°C";
+    }
+  </script>
 </body>
 </html>
